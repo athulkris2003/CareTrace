@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Add Symptom{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-body p-5">
+
+                <h3 class="fw-bold mb-2">🩺 Add Symptom Entry</h3>
+                <p class="text-muted small mb-4">
+                    Log your daily health symptoms with optional image support.
+                </p>
+
+                <!-- IMPORTANT: enctype added -->
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Symptom -->
+                    <div class="mb-3">
+    <label class="form-label fw-semibold">Select Symptom</label>
+    {{ form.symptom }}
+</div>
+
+<div class="text-center my-2 text-muted small">
+    — OR —
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-semibold">Add New Symptom</label>
+    {{ form.custom_symptom }}
+</div>
+
+                    <!-- Severity -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Severity</label>
+                        {{ form.severity }}
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Notes</label>
+                        {{ form.notes }}
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Upload Image (Optional)
+                        </label>
+
+                        {{ form.image }}
+
+                        <div class="form-text">
+                            Example: rash, swelling, redness, injury etc.
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'dashboard' %}" 
+                           class="btn btn-outline-secondary rounded-pill px-4">
+                            Cancel
+                        </a>
+
+                        <button type="submit" 
+                                class="btn btn-primary rounded-pill px-4 fw-semibold">
+                            Save Entry
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+.card {
+    transition: 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+}
+</style>
+
+{% endblock %}

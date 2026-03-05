@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Find Doctors{% endblock %}
+
+{% block content %}
+
+<div class="mb-5">
+    <h2 class="fw-bold">Find a Doctor</h2>
+    <p class="text-muted">Choose a specialist and book your appointment.</p>
+</div>
+
+<div class="row g-4">
+
+    {% for doctor in doctors %}
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100 doctor-card">
+
+            <!-- IMAGE -->
+            {% if doctor.image %}
+                <img src="{{ doctor.image.url }}"
+                     class="card-img-top rounded-top-4"
+                     style="height:220px; object-fit:cover;">
+            {% else %}
+                <img src="https://via.placeholder.com/400x220?text=Doctor"
+                     class="card-img-top rounded-top-4"
+                     style="height:220px; object-fit:cover;">
+            {% endif %}
+
+            <div class="card-body d-flex flex-column">
+
+                <!-- NAME -->
+                <h5 class="fw-bold mb-1">
+                    Dr. {{ doctor.user.username }}
+                </h5>
+
+                <!-- SPECIALIZATION -->
+                <p class="text-primary small mb-2">
+                    {{ doctor.specialization.name|default:"General Physician" }}
+                </p>
+
+                <!-- EXPERIENCE + FEE -->
+                <div class="d-flex justify-content-between small text-muted mb-3">
+                    <span>
+                        <i class="bi bi-award"></i>
+                        {{ doctor.experience_years }} yrs exp
+                    </span>
+
+                    <span>
+                        <i class="bi bi-currency-rupee"></i>
+                        {{ doctor.consultation_fee }}
+                    </span>
+                </div>
+
+                <!-- BIO -->
+                <p class="small text-muted flex-grow-1">
+                    {{ doctor.bio|truncatechars:100|default:"Experienced healthcare professional." }}
+                </p>
+
+                <!-- STATUS + BUTTON -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+
+                    {% if doctor.available %}
+                        <span class="badge bg-success-subtle text-success px-3 py-2">
+                            ● Available
+                        </span>
+
+                        <a href="{% url 'book_appointment_with_doctor' doctor.id %}"
+                           class="btn btn-primary rounded-pill px-4">
+                            Book
+                        </a>
+                    {% else %}
+                        <span class="badge bg-secondary px-3 py-2">
+                            ● Not Available
+                        </span>
+
+                        <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
+                            Unavailable
+                        </button>
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    {% empty %}
+        <p class="text-muted">No doctors available.</p>
+    {% endfor %}
+
+</div>
+
+<style>
+.doctor-card {
+    transition: all 0.3s ease;
+}
+.doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+</style>
+
+{% endblock %}

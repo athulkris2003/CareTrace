@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block title %}Appointment Detail{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="p-5 mb-5 rounded-4 text-white shadow-lg"
+     style="background: linear-gradient(135deg,#0d6efd,#6610f2);">
+
+    <h3 class="fw-bold mb-1">
+        👤 Patient: {{ patient.username }}
+    </h3>
+
+    <p class="mb-2 opacity-75">
+        Appointment on {{ appointment.date }} at {{ appointment.time }}
+    </p>
+
+    <!-- STATUS BADGE -->
+    {% if appointment.status == "pending" %}
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+            Pending Approval
+        </span>
+    {% elif appointment.status == "confirmed" %}
+        <span class="badge bg-success rounded-pill px-3 py-2">
+            Confirmed
+        </span>
+    {% else %}
+        <span class="badge bg-danger rounded-pill px-3 py-2">
+            Cancelled
+        </span>
+    {% endif %}
+</div>
+
+
+<div class="row g-4">
+
+    <!-- LEFT: APPOINTMENT CARD -->
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+
+                <h6 class="fw-bold mb-3">📅 Appointment Details</h6>
+
+                <p><strong>Date:</strong> {{ appointment.date }}</p>
+                <p><strong>Time:</strong> {{ appointment.time }}</p>
+
+                <!-- ACTION BUTTONS -->
+                {% if appointment.status == "pending" %}
+                <div class="mt-4 d-grid gap-2">
+
+                    <a href="{% url 'update_appointment_status' appointment.id 'approve' %}"
+                       class="btn btn-success rounded-pill">
+                        Approve Appointment
+                    </a>
+
+                    <a href="{% url 'update_appointment_status' appointment.id 'cancel' %}"
+                       class="btn btn-outline-danger rounded-pill">
+                        Cancel Appointment
+                    </a>
+
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT: SYMPTOM HISTORY -->
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+
+                <h6 class="fw-bold mb-4">
+                    🩺 Patient Symptom History
+                </h6>
+
+                {% if symptoms %}
+
+                    {% for entry in symptoms %}
+                    <div class="border rounded-4 p-3 mb-3 shadow-sm">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <strong>
+                                {{ entry.symptom.name }}
+                            </strong>
+
+                            {% if entry.severity == "mild" %}
+                                <span class="badge bg-success rounded-pill px-3">
+                                    {{ entry.get_severity_display }}
+                                </span>
+                            {% elif entry.severity == "moderate" %}
+                                <span class="badge bg-warning text-dark rounded-pill px-3">
+                                    {{ entry.get_severity_display }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger rounded-pill px-3">
+                                    {{ entry.get_severity_display }}
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <small class="text-muted">
+                            Logged on {{ entry.date }}
+                        </small>
+
+                        <p class="small mt-2">
+                            {{ entry.notes|default:"No additional notes." }}
+                        </p>
+
+                        <!-- IMAGE SECTION -->
+                        {% if entry.image %}
+                        <div class="mt-2">
+                            <a href="{{ entry.image.url }}" target="_blank">
+                                <img src="{{ entry.image.url }}"
+                                     class="img-fluid rounded-3 shadow-sm"
+                                     style="max-height:220px; object-fit:cover;">
+                            </a>
+                        </div>
+                        {% endif %}
+
+                    </div>
+                    {% endfor %}
+
+                {% else %}
+                    <div class="text-muted">
+                        No symptom history available.
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+.card {
+    transition: 0.25s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    border-radius: 8px !important;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.stat-card {
+    transition: all 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.action-card {
+    transition: all 0.2s ease-in-out;
+}
+
+.action-card:hover {
+    transform: translateY(-6px);
+}
+

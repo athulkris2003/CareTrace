@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="mb-5">
+        <h2 class="fw-bold">Doctor Profile Settings</h2>
+        <p class="text-muted">
+            Update your professional details visible to patients.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- LEFT: PROFILE PREVIEW -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+
+                {% if request.user.doctor_profile.image %}
+                    <img src="{{ request.user.doctor_profile.image.url }}"
+                         class="rounded-circle mb-3"
+                         style="width:120px;height:120px;object-fit:cover;">
+                {% else %}
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3"
+                         style="width:120px;height:120px;">
+                        <i class="bi bi-person-fill fs-1 text-primary"></i>
+                    </div>
+                {% endif %}
+
+                <h5 class="fw-bold mb-1">
+                    Dr. {{ request.user.username }}
+                </h5>
+
+                <p class="text-muted small mb-2">
+                    {{ request.user.doctor_profile.specialization.name|default:"No specialization" }}
+                </p>
+
+                <span class="badge {% if request.user.doctor_profile.available %}bg-success{% else %}bg-secondary{% endif %}">
+                    {% if request.user.doctor_profile.available %}
+                        Available
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </span>
+
+            </div>
+        </div>
+
+        <!-- RIGHT: EDIT FORM -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Specialization
+                                </label>
+                                {{ form.specialization }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Experience (Years)
+                                </label>
+                                {{ form.experience_years }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Consultation Fee (₹)
+                                </label>
+                                {{ form.consultation_fee }}
+                            </div>
+
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check form-switch">
+                                    {{ form.available }}
+                                    <label class="form-check-label ms-2">
+                                        Available for Appointments
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">
+                                    Bio
+                                </label>
+                                {{ form.bio }}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">
+                                    Profile Image
+                                </label>
+                                {{ form.image }}
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4 d-flex justify-content-end">
+                            <button type="submit"
+                                    class="btn btn-primary rounded-pill px-4">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+input, select, textarea {
+    border-radius: 12px !important;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+</style>
+
+{% endblock %}

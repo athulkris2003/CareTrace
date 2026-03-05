@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}Health Insights{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="p-4 mb-5 rounded-4 text-white"
+     style="background: linear-gradient(135deg,#0d6efd,#6f42c1);">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h3 class="fw-bold mb-1">
+                Health Insights
+            </h3>
+            <p class="mb-0 opacity-75">
+                Track patterns and symptom severity over time.
+            </p>
+        </div>
+
+        <a href="{% url 'symptom_add' %}"
+           class="btn btn-light fw-semibold mt-3 mt-md-0">
+            + Add New Entry
+        </a>
+    </div>
+</div>
+
+
+<!-- KPI CARDS -->
+<div class="row g-4 mb-5">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Total Logs</h5>
+                <h2 class="fw-bold">{{ total_logs }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Most Frequent Symptom</h5>
+                <h6 class="fw-semibold">
+                    {{ most_common_symptom|default:"No Data" }}
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Average Severity</h5>
+                <h4 class="fw-bold">
+                    {{ avg_severity|default:"-" }}
+                </h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- CHART CARD -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body">
+
+        <h5 class="fw-semibold mb-4">
+            Symptom Severity Over Time
+        </h5>
+
+        {% if chart %}
+            <div style="height: 400px;">
+                <canvas id="severityChart"></canvas>
+            </div>
+        {% else %}
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-bar-chart fs-1 mb-3"></i>
+                <p>No data available yet. Add symptoms to see trends.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+
+{% if chart %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('severityChart');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ labels|safe }},
+            datasets: [{
+                label: 'Severity Level',
+                data: {{ data|safe }},
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                backgroundColor: 'rgba(13,110,253,0.1)',
+                borderColor: '#0d6efd'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+{% endblock %}

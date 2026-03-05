@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="p-4 mb-5 rounded-4 text-white shadow"
+     style="background: linear-gradient(135deg,#0d6efd,#6610f2);">
+    <h3 class="fw-bold mb-1">My Appointments</h3>
+    <p class="mb-0 opacity-75">
+        Manage and track your upcoming consultations.
+    </p>
+</div>
+
+
+<!-- APPOINTMENT CARD -->
+<div class="card border-0 shadow-lg rounded-4">
+    <div class="card-body p-4">
+
+        {% if appointments %}
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr class="hover-row">
+
+                        <!-- DOCTOR INFO -->
+                        <td>
+                            <strong>
+                                Dr. {{ appt.doctor.user.username }}
+                            </strong>
+                            <div class="text-muted small">
+                                {{ appt.doctor.specialization.name|default:"Specialist" }}
+                            </div>
+                        </td>
+
+                        <!-- DATE -->
+                        <td>
+                            {{ appt.date|date:"M d, Y" }}
+                        </td>
+
+                        <!-- TIME -->
+                        <td>
+                            {{ appt.time|time:"h:i A" }}
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+                            <span class="badge 
+                                {% if appt.status == 'pending' %}
+                                    bg-warning text-dark
+                                {% elif appt.status == 'confirmed' %}
+                                    bg-success
+                                {% elif appt.status == 'cancelled' %}
+                                    bg-danger
+                                {% endif %}
+                                rounded-pill px-3 py-2">
+
+                                {% if appt.status == 'pending' %}
+                                    Pending Approval
+                                {% else %}
+                                    {{ appt.get_status_display }}
+                                {% endif %}
+
+                            </span>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x fs-1 text-muted"></i>
+            <h5 class="mt-3 fw-semibold">No Appointments Yet</h5>
+            <p class="text-muted">
+                Book your first consultation with a specialist.
+            </p>
+
+            <a href="{% url 'doctor_list' %}"
+               class="btn btn-primary rounded-pill px-4">
+                Find a Doctor
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+
+<style>
+.hover-row:hover {
+    background-color: #f8f9fa;
+    transition: 0.2s ease;
+}
+</style>
+
+{% endblock %}
